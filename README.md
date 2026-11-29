@@ -102,7 +102,7 @@ Select the first Live Kali option.
 
 * [Kali boot menu with Live options]
 
-Should your USB not show in the boot menu, check the boot sequence within the BIOS.
+if your USB not shown in the boot menu, check the boot sequence within the BIOS.
 
 ---
 
