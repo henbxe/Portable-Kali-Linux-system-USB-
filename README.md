@@ -18,8 +18,7 @@ Download the Kali Live ISO from their website. Also download Rufus. Then connect
 
 * [Kali website with Live ISO ticked]
 
-Compare the SHA256 hash sum of the downloaded ISO with that provided on the Kali site (see official guidance). If they are not the same, the download is faulty. Redownload accordingly.
-
+Check the SHA256 hash of your downloaded ISO against the one on the official Kali website. If they don't match, the file is corrupted, so download it again.
 ---
 
 # 2. Deleting previous partitions
@@ -54,9 +53,15 @@ assign
 exit
 ```
 
-Use the disk number of your USB (found using ‘list disk’) and select it according to its size. The ‘clean’ command deletes everything on the selected disk, so it is essential that you select the correct disk number.
+Use `list disk` to find your USB drive. Check its size and select the correct disk number.
 
-However, diskpart does not allow FAT32 formatting of disks larger than 32Gb. So on a 128Gb USB, the format command will not work. Instead, enter ‘create partition primary size=32000’. The remaining space remains unpartitioned but this is acceptable as Rufus re images the USB in the next section.
+**Be careful:** The `clean` command deletes all data on the selected disk, so make sure you choose the USB and not your computer's main drive.
+
+DiskPart cannot format a USB larger than 32 GB as FAT32. For a 128 GB USB, use this command instead:
+
+`create partition primary size=32000`
+
+This creates a 32 GB partition. The remaining space will stay unused for now, which is fine because Rufus will prepare the USB again in the next step.
 
 ---
 
@@ -80,9 +85,11 @@ Allow the process to complete.
 
 * [Rufus message box allowing ISO/ DD Image mode to be selected]
 
-Imaging deletes everything on the selected device. Hence, ensure that you are targeting the correct device, by confirming both the name and capacity of your USB.
+Writing the Kali image will erase everything on the selected USB drive. Make sure you select the correct device by checking its name and storage size.
 
-Whilst DD mode is not officially supported for all Kali images, it is favoured as it is compatible with more computers. Although Rufus does have a persistence function, Kali do not officially support this. Therefore, we manually construct the persistent partition later.
+Although DD mode is not officially supported for every Kali image, it works with more computers.
+
+Rufus has a built-in persistence feature, but Kali does not officially support it. Therefore, we will create the persistence partition manually in a later step.
 
 ---
 
@@ -118,8 +125,11 @@ lsblk
 
 Identify your USB according to both its capacity and model. It may be labelled /dev/sdb, with constituent partitions /dev/sdb1 and /dev/sdb2.
 
-Going forwards, wherever you see /dev/sdX it should be replaced by the actual device name. This may be /dev/sdb, /dev/sdc etc. However, it is likely not to be /dev/sda as this is typically your computer’s disk. Again, it is crucial that you identify the right device so that you do not erroneously delete data from the incorrect drive.
+Whenever you see `/dev/sdX`, replace it with the actual name of your USB drive, such as `/dev/sdb` or `/dev/sdc`.
 
+It is usually not `/dev/sda`, because that is often your computer's main drive.
+
+**Important:** Always double-check the device name before running any commands to avoid accidentally deleting data from the wrong drive.
 ---
 
 # 6. Constructing a persistent partition
